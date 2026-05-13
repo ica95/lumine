@@ -43,18 +43,20 @@ Route::post('/pasien/update/{id}', [PasienController::class, 'update']);
 
 Route::get('/pasien/delete/{id}', [PasienController::class, 'destroy']);
 
-
 // ================= LOGIN =================
-
 Route::get('/login', [PasienController::class, 'login']);
 Route::post('/ceklogin', [PasienController::class, 'ceklogin']);
 
-
 // ================= LOGOUT =================
-
 Route::get('/logout', [PasienController::class, 'logout']);
 
-//dokter
+// SIGN UP
+Route::get('/register', [PasienController::class, 'create']);
+Route::post('/register', [PasienController::class, 'store']);
+
+
+// ================= DOKTER =================
+
 Route::get('/dokter', [DokterController::class, 'index']);
 Route::get('/dokter/create', [DokterController::class, 'create']);
 Route::post('/dokter/store', [DokterController::class, 'store']);
@@ -62,22 +64,35 @@ Route::get('/dokter/edit/{id}', [DokterController::class, 'edit']);
 Route::post('/dokter/update/{id}', [DokterController::class, 'update']);
 Route::get('/dokter/delete/{id}', [DokterController::class, 'destroy']);
 
-//reservasi
+
+// ================= RESERVASI =================
+
 Route::get('/reservasi', [ReservasiController::class, 'index']);
+
 Route::get('/reservasi/create', [ReservasiController::class, 'create']);
+
 Route::post('/reservasi/store', [ReservasiController::class, 'store']);
+
 Route::get('/reservasi/edit/{id}', [ReservasiController::class, 'edit']);
+
 Route::post('/reservasi/update/{id}', [ReservasiController::class, 'update']);
+
+Route::get('/reservasi/delete/{id}', [ReservasiController::class, 'destroy']);
 Route::get('/reservasi/delete/{id}', [ReservasiController::class, 'destroy']);
 
+// ================= REKAM MEDIS =================
 
-// rekam medis
-Route::get('/rekammedis', [RekammedisController::class, 'index']);
-Route::get('/rekammedis/create', [RekammedisController::class, 'create']);
-Route::post('/rekammedis/store', [RekammedisController::class, 'store']);
-Route::get('/rekammedis/edit/{id}', [RekammedisController::class, 'edit']);
-Route::post('/rekammedis/update/{id}', [RekammedisController::class, 'update']);
-Route::get('/rekammedis/delete/{id}', [RekammedisController::class, 'destroy']);
+Route::get('/rekammedis', [RekamMedisController::class, 'index']);
+
+Route::get('/rekammedis/create', [RekamMedisController::class, 'create']);
+
+Route::post('/rekammedis/store', [RekamMedisController::class, 'store']);
+
+Route::get('/rekammedis/edit/{id}', [RekamMedisController::class, 'edit']);
+
+Route::post('/rekammedis/update/{id}', [RekamMedisController::class, 'update']);
+
+Route::get('/rekammedis/delete/{id}', [RekamMedisController::class, 'destroy']);
 
 
 // laporan

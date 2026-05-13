@@ -5,10 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class rekammedis extends Model
+class RekamMedis extends Model
 {
     use HasFactory;
-
 
     protected $table = 'tb_rekammedis';
 
