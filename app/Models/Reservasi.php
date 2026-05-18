@@ -4,8 +4,10 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Pasien;
+use App\Models\Dokter;
 
-class reservasi extends Model
+class Reservasi extends Model
 {
     use HasFactory;
 
@@ -21,4 +23,13 @@ class reservasi extends Model
         'keluhan',
         'status_reservasi'
     ];
+
+    public function pasien()
+    {
+        return $this->belongsTo(Pasien::class, 'id_pasien');
+    }
+    public function dokter()
+{
+    return $this->belongsTo(Dokter::class, 'id_dokter');
+}
 }

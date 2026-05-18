@@ -7,6 +7,8 @@ use App\Http\Controllers\DokterController;
 use App\Http\Controllers\ReservasiController;
 use App\Http\Controllers\RekammedisController;
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\HomeController;
 
 /*
 |--------------------------------------------------------------------------
@@ -64,7 +66,6 @@ Route::get('/dokter/edit/{id}', [DokterController::class, 'edit']);
 Route::post('/dokter/update/{id}', [DokterController::class, 'update']);
 Route::get('/dokter/delete/{id}', [DokterController::class, 'destroy']);
 
-
 // ================= RESERVASI =================
 
 Route::get('/reservasi', [ReservasiController::class, 'index']);
@@ -95,10 +96,14 @@ Route::post('/rekammedis/update/{id}', [RekamMedisController::class, 'update']);
 Route::get('/rekammedis/delete/{id}', [RekamMedisController::class, 'destroy']);
 
 
-// laporan
+
+// ================= LAPORAN =================
 Route::get('/laporan', [LaporanController::class, 'index']);
-Route::get('/laporan/create', [LaporanController::class, 'create']);
-Route::post('/laporan/store', [LaporanController::class, 'store']);
-Route::get('/laporan/edit/{id}', [LaporanController::class, 'edit']);
-Route::post('/laporan/update/{id}', [LaporanController::class, 'update']);
-Route::get('/laporan/delete/{id}', [LaporanController::class, 'destroy']);
+
+// ================= DASHBOARD =================
+
+Route::get('/dashboard', [DashboardController::class, 'index']);
+
+// ================= HOME =================
+
+Route::get('/', [HomeController::class, 'index']);
